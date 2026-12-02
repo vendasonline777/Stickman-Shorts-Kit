@@ -1,0 +1,408 @@
+<title>Stickman Shorts Kit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one dark page, a big-number proof band with phone screenshots, then short visual steps.
+   Palette = the product itself: white figures on black, one amber accent (the TALENT tag color). */
+:root{
+  --bg:#0A0A0E; --surface:#14141B; --line:#262630; --text:#F5F5F7; --muted:#A3A3B2; --accent:#FFB347; --accent-ink:#1A1204;
+  --display:"Archivo","Arial Black",Impact,sans-serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:1080px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+section{padding-block:72px}
+h1,h2,h3{font-family:var(--display);font-weight:900;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(2.6rem,7.5vw,5rem)}
+h2{font-size:clamp(2rem,5vw,3.2rem)}
+h3{font-size:1.2rem;line-height:1.2}
+p{margin:0}
+.eyebrow{font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.lead{color:var(--muted);font-size:1.15rem;max-width:34rem}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:1.05rem;padding:16px 28px;border-radius:999px;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.price{color:var(--muted);font-size:.95rem}
+.price b{color:var(--text);font-size:1.6rem;font-family:var(--display);font-weight:900}
+.price s{color:var(--muted);font-size:1.1rem;text-decoration-thickness:2px}
+.price .off{display:inline-block;margin-left:10px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:.75rem;letter-spacing:.04em;padding:3px 9px;border-radius:999px;vertical-align:middle}
+
+/* hero glow + platform chips */
+.hero-wrap{position:relative;overflow:hidden}
+.hero-wrap::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(255,179,71,.22),rgba(255,179,71,0) 70%);pointer-events:none}
+.hero-wrap>*{position:relative}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chips span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;font-weight:600;font-size:.92rem}
+.chips span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:9px}
+.hl{color:var(--accent)}
+
+/* earn */
+.earn h2 .hl{display:inline-block}
+.earn-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+.earn-card{background:linear-gradient(180deg,#1b1810 0,var(--surface) 70%);border:1px solid #3d3318;border-radius:24px;padding:26px 22px;display:grid;gap:12px;align-content:start;min-width:0}
+.earn-card .coin{width:52px;height:52px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-family:var(--display);font-weight:900;font-size:1.6rem;display:grid;place-items:center}
+.earn-card h3{font-size:1.45rem}
+.earn-card .how{color:var(--accent);font-weight:600;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase}
+.earn-card p{color:var(--muted);font-size:.98rem}
+@media (max-width:1000px){.earn-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.earn-grid{grid-template-columns:1fr}}
+
+/* ad cost comparison */
+.bars{display:grid;gap:18px;margin-top:36px}
+.bar-row{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center}
+.bar-label b{display:block;font-weight:600}
+.bar-label span{color:var(--muted);font-size:.9rem}
+.bar-track{display:grid;grid-template-columns:minmax(0,1fr) 140px;align-items:center;gap:14px;min-width:0}
+.bar{height:44px;border-radius:10px;background:#3a3a48}
+.bar.kit{background:var(--accent);width:6px;border-radius:3px}
+.bar-val{font-family:var(--display);font-weight:900;font-size:1.6rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar-row.kit-row .bar-val{color:var(--accent)}
+.math-note{margin-top:30px;color:var(--muted);font-size:.9rem;max-width:44rem}
+@media (max-width:640px){.bar-row{grid-template-columns:1fr;gap:8px}}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:18px}
+.logo{font-family:var(--display);font-weight:900;letter-spacing:.02em}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:center;padding-block:36px 72px}
+.hero .lead{margin-block:22px 30px}
+.stage{box-shadow:0 0 140px rgba(255,179,71,.2)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.stage{aspect-ratio:3/4;max-width:100%;border:1px solid var(--line);border-radius:28px;background:radial-gradient(120% 80% at 50% 0%,#23232e 0%,var(--surface) 55%,#0d0d12 100%);display:grid;place-items:center;overflow:hidden}
+.stage svg{width:100%;height:100%}
+
+/* proof */
+.proof{background:var(--surface);border-block:1px solid var(--line)}
+.proof h2{margin-bottom:10px}
+.proof .sub{color:var(--muted);margin-bottom:36px}
+.proof-grid{display:grid;grid-template-columns:1fr;gap:48px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:28px 32px}
+.num{border-top:2px solid var(--accent);padding-top:16px;min-width:0;container-type:inline-size}
+.num strong{display:block;font-family:var(--display);font-weight:900;font-size:clamp(2rem,21cqi,3.9rem);line-height:1;font-variant-numeric:tabular-nums;color:var(--text);white-space:nowrap}
+.num strong i{font-style:normal;color:var(--accent)}
+.num span{display:block;color:var(--muted);margin-top:8px}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}
+.shot{margin:0;min-width:0}
+.zoom{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:24px;font:inherit}
+.zoom img{display:block;width:100%;height:auto;border-radius:24px;border:1px solid var(--line);box-shadow:0 24px 50px rgba(0,0,0,.5);transition:transform .2s ease,border-color .2s ease}
+.zoom:hover img{transform:translateY(-4px);border-color:var(--accent)}
+.zoom:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.zoom i{position:absolute;right:12px;bottom:12px;width:42px;height:42px;border-radius:50%;background:rgba(10,10,14,.82);border:1px solid var(--line);display:grid;place-items:center}
+.zoom i svg{width:20px;height:20px}
+.shot figcaption{margin-top:12px;font-size:.95rem;color:var(--muted);text-align:center}
+.shot figcaption b{color:var(--text)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(5,5,8,.94);display:none;align-items:center;justify-content:center;padding:max(56px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));cursor:zoom-out}
+.lb.open{display:flex}
+.lb img{max-width:min(100%,960px);max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:16px}
+.lb button{position:absolute;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:1.5rem;cursor:pointer}
+.lb button:hover{border-color:var(--accent)}
+.lb button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.lb .x{top:max(12px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px))}
+.lb .prev{left:max(12px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%)}
+.lb .next{right:max(12px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%)}
+.fine{margin-top:28px;font-size:.85rem;color:var(--muted)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;gap:14px;align-content:start}
+.step svg{width:56px;height:56px}
+.step p{color:var(--muted);font-size:.98rem}
+.step.last{background:var(--text);color:var(--bg)}
+.step.last p{color:#44444f}
+
+/* learning loop */
+.learn{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.learn .lead{margin-top:18px}
+.loop{display:grid;gap:12px}
+.loop div{display:flex;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 20px}
+.loop b{font-family:var(--display);font-weight:900;font-size:1.5rem;color:var(--accent);min-width:1.4em}
+.loop div:last-child{border-color:var(--accent)}
+.vault-note{margin-top:22px;color:var(--muted);font-size:.95rem}
+
+/* needs */
+.need{background:linear-gradient(180deg,#1a1508 0,var(--surface) 100%);border:1px solid #4a3a16;border-radius:28px;padding:clamp(24px,5vw,48px)}
+.need h2{margin-bottom:26px}
+.need ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.need li{display:flex;gap:14px;align-items:flex-start;font-size:1.05rem;min-width:0}
+.need li svg{flex:none;width:30px;height:30px;margin-top:1px}
+.need li small{display:block;color:var(--muted);font-size:.9rem}
+
+/* inside */
+.inside{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+.inside div{border-top:2px solid var(--accent);padding-top:14px}
+.inside b{display:block;font-family:var(--display);font-weight:900;font-size:1.15rem;margin-bottom:6px;line-height:1.15}
+.inside p{color:var(--muted);font-size:.95rem}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding-block:18px}
+summary{cursor:pointer;font-weight:600;font-size:1.08rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-size:1.4rem;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{color:var(--muted);margin-top:10px;max-width:40rem}
+
+/* final */
+.final{text-align:center;background:var(--surface);border-top:1px solid var(--line)}
+.final h2{margin-bottom:14px}
+.final .lead{margin:0 auto 28px}
+footer{padding-block:28px 40px;color:var(--muted);font-size:.82rem;text-align:center}
+
+@media (max-width:860px){
+  .hero,.proof-grid,.learn{grid-template-columns:1fr}
+  .stage{max-width:340px;margin-inline:auto;order:-1;aspect-ratio:4/3}
+  .steps,.inside{grid-template-columns:repeat(2,1fr)}
+  .shots{grid-template-columns:1fr;max-width:420px;margin-inline:auto}
+  .need ul{grid-template-columns:1fr}
+  section{padding-block:56px}
+}
+@media (max-width:480px){
+  .steps,.inside{grid-template-columns:1fr}
+  .nums{gap:18px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .figure-bob{animation:bob 2.4s ease-in-out infinite;transform-origin:center}
+  @keyframes bob{50%{transform:translateY(-6px)}}
+}
+</style>
+
+<div id="app">
+
+<header class="wrap top">
+  <div class="logo">STICKMAN SHORTS KIT</div>
+</header>
+
+<main>
+<!-- HERO -->
+<div class="wrap hero">
+  <div>
+    <div class="eyebrow">A skill for Claude</div>
+    <h1>Stickman videos that go <span class="hl">viral</span>.<br>And get <span class="hl">paid</span>.</h1>
+    <p class="lead">Send a reference, a song and the drop. Claude makes the video. Post it on Instagram, TikTok, YouTube and Facebook.</p>
+    <div class="chips"><span>Instagram</span><span>TikTok</span><span>YouTube</span><span>Facebook</span></div>
+    <div class="hero-cta">
+      <a class="btn" href="#buy" data-buy>Get the kit &rarr;</a>
+      <div class="price"><s>$49.99</s> <b>$29.99</b><span class="off">40% off</span><br>one-time payment</div>
+    </div>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <svg viewBox="0 0 300 400" fill="none">
+      <ellipse cx="150" cy="340" rx="90" ry="9" fill="#000" opacity=".5"/>
+      <g class="figure-bob" stroke="#fff" stroke-width="12" stroke-linecap="round">
+        <circle cx="150" cy="118" r="26" fill="#fff" stroke="none"/>
+        <line x1="150" y1="152" x2="150" y2="232"/>
+        <line x1="150" y1="170" x2="112" y2="206"/>
+        <line x1="150" y1="170" x2="196" y2="144"/>
+        <line x1="150" y1="232" x2="124" y2="322"/>
+        <line x1="150" y1="232" x2="182" y2="318"/>
+      </g>
+      <rect x="98" y="56" width="104" height="24" rx="12" fill="#14141B" stroke="#FFB347" stroke-width="2"/>
+      <text x="150" y="73" text-anchor="middle" font-family="Archivo,Arial Black,sans-serif" font-weight="900" font-size="12" letter-spacing="1.5" fill="#FFB347">DISCIPLINE</text>
+    </svg>
+  </div>
+</div>
+
+<!-- PROOF -->
+<section class="proof">
+  <div class="wrap">
+    <div class="eyebrow">Made in this exact style</div>
+    <h2>The numbers speak.</h2>
+    <p class="sub">Real results from the creator's own Instagram.</p>
+    <div class="proof-grid">
+      <div class="nums">
+        <div class="num"><strong>14.9<i>M</i></strong><span>views in 14 days</span></div>
+        <div class="num"><strong><i>+</i>7,679</strong><span>new followers in 14 days</span></div>
+        <div class="num"><strong>8.3<i>M</i></strong><span>views on one single video</span></div>
+        <div class="num"><strong>557<i>K</i></strong><span>likes on that same video</span></div>
+      </div>
+      <div class="shots">
+        <figure class="shot"><button type="button" class="zoom" aria-label="Enlarge: whole account, 14 days"><img src="img/dashboard.jpg" alt="Instagram dashboard, 14 days: 14,880,082 views, 7,679 net followers" width="900" height="915"><i aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.5 12.5L17 17M6 8.5h5M8.5 6v5"/></svg></i></button><figcaption><b>Whole account</b> &middot; 14 days</figcaption></figure>
+        <figure class="shot"><button type="button" class="zoom" aria-label="Enlarge: 8.3M views video"><img src="img/reel-8m.jpg" alt="Instagram insights: 8,307,882 views, 557K likes, 4,286 follows" width="720" height="1235"><i aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.5 12.5L17 17M6 8.5h5M8.5 6v5"/></svg></i></button><figcaption><b>8.3M views</b> &middot; one video</figcaption></figure>
+        <figure class="shot"><button type="button" class="zoom" aria-label="Enlarge: 3.3M views video"><img src="img/reel-3m.jpg" alt="Instagram insights: 3,316,269 views, 284K likes, 1,637 follows" width="720" height="1235"><i aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.5 12.5L17 17M6 8.5h5M8.5 6v5"/></svg></i></button><figcaption><b>3.3M views</b> &middot; another video</figcaption></figure>
+      </div>
+    </div>
+    <p class="fine">Results are from the creator's own channel and are not a promise for yours. They depend on the idea, the music and the posting.</p>
+  </div>
+</section>
+
+<!-- EARN -->
+<section class="earn">
+  <div class="wrap">
+    <div class="eyebrow">Views turn into money</div>
+    <h2>Go viral on every platform.<br><span class="hl">Then get paid.</span></h2>
+    <p class="lead" style="margin-top:16px">One vertical video works on all four. Each platform has its own way to pay creators.</p>
+    <div class="earn-grid">
+      <div class="earn-card"><div class="coin">$</div><h3>YouTube</h3><div class="how">Paid by the platform</div><p>Earn from ads on your Shorts through the YouTube Partner Program, once your channel qualifies.</p></div>
+      <div class="earn-card"><div class="coin">$</div><h3>TikTok</h3><div class="how">Paid by the platform</div><p>Get paid for qualified views through TikTok's creator rewards, where it is available.</p></div>
+      <div class="earn-card"><div class="coin">$</div><h3>Facebook</h3><div class="how">Paid by the platform</div><p>Earn from your videos and Reels with Facebook's content monetization for creators.</p></div>
+      <div class="earn-card"><div class="coin">$</div><h3>Instagram</h3><div class="how">Paid by brands</div><p>Big reach attracts sponsors. Brands that like your style pay for partnerships and shout-outs.</p></div>
+    </div>
+    <p class="math-note">Each platform has its own requirements, and rules change. Earnings depend on your views and your audience. Nothing here is a promise of income.</p>
+  </div>
+</section>
+
+<!-- AD COST -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">The math</div>
+    <h2>What 14.9 million views<br>costs in ads.</h2>
+    <p class="lead" style="margin-top:16px">If you had to pay Facebook and Instagram ads for the same reach.</p>
+    <div class="bars" role="list">
+      <div class="bar-row" role="listitem"><div class="bar-label"><b>Low estimate</b><span>$5 per 1,000 views</span></div><div class="bar-track"><div class="bar" style="width:35.7%"></div><div class="bar-val">$74,400</div></div></div>
+      <div class="bar-row" role="listitem"><div class="bar-label"><b>Middle estimate</b><span>$10 per 1,000 views</span></div><div class="bar-track"><div class="bar" style="width:71.4%"></div><div class="bar-val">$148,800</div></div></div>
+      <div class="bar-row" role="listitem"><div class="bar-label"><b>High estimate</b><span>$14 per 1,000 views</span></div><div class="bar-track"><div class="bar" style="width:100%"></div><div class="bar-val">$208,300</div></div></div>
+      <div class="bar-row kit-row" role="listitem"><div class="bar-label"><b>This kit</b><span>one payment</span></div><div class="bar-track"><div class="bar kit"></div><div class="bar-val">$29.99</div></div></div>
+    </div>
+    <p class="math-note">14,880,082 views &divide; 1,000 &times; the price per 1,000 views. The $5 to $14 range comes from public 2026 benchmarks for Reels and video ads on Meta; your real cost would vary. The kit does not buy you views. It helps you make videos in the style that earned these.</p>
+  </div>
+</section>
+
+<!-- HOW -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">How it works</div>
+    <h2>Three things in.<br>One video out.</h2>
+    <div class="steps">
+      <div class="step">
+        <svg viewBox="0 0 56 56" fill="none" stroke="#FFB347" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="40" height="40" rx="6"/><path d="M8 28h40M28 8v40"/></svg>
+        <h3>A reference</h3>
+        <p>An image with your video, scene by scene. A sketch works.</p>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 56 56" fill="none" stroke="#FFB347" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 34V22M18 40V16M26 46V10M34 38V18M42 32V24M50 30V26"/></svg>
+        <h3>A song</h3>
+        <p>Any track you can use. Claude measures every beat.</p>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 56 56" fill="none" stroke="#FFB347" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="28" r="18"/><path d="M28 16v12l8 6"/></svg>
+        <h3>The drop</h3>
+        <p>The second it hits and the scene it shows. Approximate is fine.</p>
+      </div>
+      <div class="step last">
+        <svg viewBox="0 0 56 56" fill="none" stroke="#0A0A0E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="6" width="24" height="44" rx="5"/><path d="M25 22l9 6-9 6z" fill="#0A0A0E"/></svg>
+        <h3>Your video</h3>
+        <p>Vertical, no speech, cut to the beat. Ready for TikTok, Shorts and Reels.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEARNING -->
+<section style="padding-top:0">
+  <div class="wrap learn">
+    <div>
+      <div class="eyebrow">The difference</div>
+      <h2>It learns<br>your taste.</h2>
+      <p class="lead">Every time you approve or fix something, Claude saves it in your own Vault. The next video already comes your way.</p>
+      <p class="vault-note">The Vault lives on your computer, in Obsidian. You can read and edit it.</p>
+    </div>
+    <div class="loop">
+      <div><b>1</b><span>You approve or correct</span></div>
+      <div><b>2</b><span>Claude saves it, with images</span></div>
+      <div><b>3</b><span>It reads the Vault before the next video</span></div>
+      <div><b>4</b><span>You stop repeating yourself</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEEDS -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="need">
+      <div class="eyebrow">Before you buy</div>
+      <h2>What you need</h2>
+      <ul>
+        <li><svg viewBox="0 0 30 30" fill="none" stroke="#FFB347" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="15" r="12"/><path d="M9 15.5l4 4 8-9"/></svg>
+          <span><b>A Claude Pro or Max plan</b><small>It includes Claude Code, which runs the kit.</small></span></li>
+        <li><svg viewBox="0 0 30 30" fill="none" stroke="#FFB347" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="15" r="12"/><path d="M9 15.5l4 4 8-9"/></svg>
+          <span><b>The Claude desktop app</b><small>For Windows or Mac.</small></span></li>
+        <li><svg viewBox="0 0 30 30" fill="none" stroke="#FFB347" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="15" r="12"/><path d="M9 15.5l4 4 8-9"/></svg>
+          <span><b>Internet and a few GB free</b><small>Claude installs the rest for you.</small></span></li>
+        <li><svg viewBox="0 0 30 30" fill="none" stroke="#FFB347" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="15" r="12"/><path d="M9 15.5l4 4 8-9"/></svg>
+          <span><b>Music you can use</b><small>Check the rules of where you post.</small></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- INSIDE -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">What you get</div>
+    <h2>Install it with one sentence.</h2>
+    <p class="lead" style="margin-top:16px">Type: &ldquo;Install this skill and get everything ready to use.&rdquo; Claude does the rest.</p>
+    <div class="inside">
+      <div><b>The skill</b><p>The complete kit, in one zip.</p></div>
+      <div><b>Buyer's guide (PDF)</b><p>Short and visual. How to use it.</p></div>
+      <div><b>14 reference episodes</b><p>Real videos broken down by beat.</p></div>
+      <div><b>The Vault</b><p>Set up in Obsidian, ready to learn.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2 style="margin-bottom:24px">Quick answers</h2>
+    <details><summary>Do I need to know how to code?</summary><p>No. You talk to Claude. It writes the code and renders the video.</p></details>
+    <details><summary>Does it work without a Claude plan?</summary><p>No. The kit runs inside Claude Code, which comes with Claude Pro or Max.</p></details>
+    <details><summary>Which platforms is it for?</summary><p>Vertical 9:16 videos for TikTok, YouTube Shorts and Instagram Reels.</p></details>
+    <details><summary>Is it made by Anthropic?</summary><p>No. This kit is independent and is not affiliated with or endorsed by Anthropic.</p></details>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final" id="buy">
+  <div class="wrap">
+    <h2>Make your first video today.</h2>
+    <p class="lead">One payment. Install in one sentence.</p>
+    <a class="btn" href="#buy" data-buy>Get the kit &mdash; <s style="opacity:.6">$49.99</s> $29.99</a>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">Stickman Shorts Kit. Independent product, not affiliated with Anthropic.</footer>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image">
+  <button type="button" class="x" aria-label="Close">&times;</button>
+  <button type="button" class="prev" aria-label="Previous image">&lsaquo;</button>
+  <img id="lbImg" alt="">
+  <button type="button" class="next" aria-label="Next image">&rsaquo;</button>
+</div>
+
+<script>
+// Put the link of your sales platform here (Gumroad, Lemon Squeezy, Payhip...). Empty = buttons stay on the page.
+var BUY_URL = "https://pay.hotmart.com/Q108760377E";
+(function(){
+  if (BUY_URL) document.querySelectorAll("[data-buy]").forEach(function(a){ a.href = BUY_URL; a.target = "_blank"; a.rel = "noopener"; });
+
+  var lb = document.getElementById("lb"), big = document.getElementById("lbImg");
+  var thumbs = Array.prototype.slice.call(document.querySelectorAll(".zoom"));
+  var cur = 0, opener = null;
+  function show(i){
+    cur = (i + thumbs.length) % thumbs.length;
+    var img = thumbs[cur].querySelector("img");
+    big.src = img.getAttribute("src");
+    big.alt = img.alt;
+  }
+  function open(i){ opener = thumbs[i]; show(i); lb.classList.add("open"); lb.querySelector(".x").focus(); }
+  function close(){ lb.classList.remove("open"); if (opener) opener.focus(); }
+  thumbs.forEach(function(b, i){ b.addEventListener("click", function(){ open(i); }); });
+  lb.addEventListener("click", function(e){ if (e.target === lb || e.target === big) close(); });
+  lb.querySelector(".x").addEventListener("click", close);
+  lb.querySelector(".prev").addEventListener("click", function(e){ e.stopPropagation(); show(cur - 1); });
+  lb.querySelector(".next").addEventListener("click", function(e){ e.stopPropagation(); show(cur + 1); });
+  document.addEventListener("keydown", function(e){
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") show(cur - 1);
+    if (e.key === "ArrowRight") show(cur + 1);
+  });
+})();
+</script>
+
+
